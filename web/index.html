@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <title>Terminal Battleship</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { color-scheme: dark; background: #101010; color: #eee; }
+    body { margin: 0; padding: 16px; font: 16px/1.45 Menlo, Consolas, "Liberation Mono", monospace; }
+    #terminal { white-space: pre-wrap; overflow-wrap: anywhere; }
+    #input-form { display: inline; }
+    #input-form[hidden], [hidden] { display: none; }
+    input { width: 14ch; max-width: 100%; padding: 0 3px; border: 1px solid #888; border-radius: 0; background: transparent; color: inherit; font: inherit; caret-color: #eee; }
+    input:focus-visible { outline: 1px solid #888; outline-offset: 3px; }
+    button { margin-top: 16px; padding: 6px 12px; border: 1px solid #888; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+    button:focus-visible { outline: 2px solid #eee; outline-offset: 3px; }
+    #input-form button { margin: 0 0 0 8px; padding: 0 6px; }
+    #help { color: #bbb; margin-bottom: 16px; white-space: normal; }
+  </style>
+</head>
+<body>
+  <div id="help">Type a menu choice or a shot such as B7 or 7B, then press Enter or Send. Either coordinate order works.<br>Two players take turns on this device. Games stay in this tab; refreshing starts over.</div>
+  <div id="terminal"><span id="output" role="log" aria-live="polite" aria-relevant="additions">Loading Battleship...
+</span><form id="input-form" hidden><input id="input" aria-label="Terminal input" aria-describedby="help" placeholder="Type here" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" enterkeyhint="send" disabled><button type="submit" id="send" disabled>Send</button></form></div>
+  <button id="restart" hidden>Play again</button>
+  <noscript>This terminal game requires JavaScript and WebAssembly.</noscript>
+  <script type="module" src="./terminal.mjs"></script>
+</body>
+</html>
