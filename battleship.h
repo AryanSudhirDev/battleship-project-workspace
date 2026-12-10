@@ -24,7 +24,6 @@ public:
 
     // Returns true if this was a new shot; message describes what happened.
     bool fire(int row, int column, std::string& message);
-    char shotAt(int row, int column) const;
     void print(std::ostream& output, bool revealShips = false) const;
 
 private:

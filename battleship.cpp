@@ -114,11 +114,6 @@ bool Board::fire(int row, int column, std::string& message) {
     return true;
 }
 
-char Board::shotAt(int row, int column) const {
-    if (row < 0 || row >= BOARD_SIZE || column < 0 || column >= BOARD_SIZE) return '.';
-    return shots[row][column];
-}
-
 void Board::print(std::ostream& output, bool revealShips) const {
     output << "  ";
     for (int column = 1; column <= BOARD_SIZE; ++column) output << std::setw(3) << column;

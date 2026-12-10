@@ -12,4 +12,4 @@ if ! command -v em++ >/dev/null 2>&1; then
   "$sdk_dir/emsdk" activate "$sdk_version"
   source "$sdk_dir/emsdk_env.sh"
 fi
-make gui
+make web
