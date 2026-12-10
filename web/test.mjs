@@ -3,18 +3,16 @@ import createGame from './dist/battleship.mjs';
 
 async function run(lines) {
   let output = '';
-  let complete;
-  const finished = new Promise(resolve => { complete = resolve; });
   globalThis.battleshipReadLine = async () => lines.shift() ?? 'Q';
-  await createGame({
+  const game = await createGame({
+    noInitialRun: true,
     preRun: [module => module.FS.init(null, byte => {
       if (byte !== null) output += String.fromCharCode(byte);
     }, byte => {
       if (byte !== null) output += String.fromCharCode(byte);
     })],
-    onExit: code => { assert.equal(code, 0); complete(); },
   });
-  await finished;
+  assert.equal(await game.ccall('main', 'number', [], [], { async: true }), 0);
   return output;
 }
 

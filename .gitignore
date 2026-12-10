@@ -3,6 +3,7 @@
 /battleship_tests_sanitized
 /battleship_tests_sanitized.dSYM/
 /web/dist/
+/.netlify/
 
 # Cross-Mac synchronization: local secrets and generated runtime data
 .env

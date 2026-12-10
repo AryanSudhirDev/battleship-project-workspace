@@ -62,17 +62,22 @@ function finish() {
 }
 
 output.textContent = '';
+function reportError(error) {
+  console.error(error);
+  buffer += '\nCould not load Battleship. Please reload to try again.\n';
+  finish();
+}
 try {
-  await createGame({
+  const game = await createGame({
+    noInitialRun: true,
     preRun: [module => module.FS.init(null, writeByte, writeByte)],
-    onExit: finish,
     onAbort: () => {
       buffer += '\nThe game stopped unexpectedly. Please reload to try again.\n';
       finish();
     },
   });
+  // Await the asynchronous C++ main explicitly so completion works across SDK versions.
+  game.ccall('main', 'number', [], [], { async: true }).then(finish).catch(reportError);
 } catch (error) {
-  console.error(error);
-  buffer += '\nCould not load Battleship. Please reload to try again.\n';
-  finish();
+  reportError(error);
 }

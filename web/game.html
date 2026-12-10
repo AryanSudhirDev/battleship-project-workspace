@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b46">
+  <meta name="description" content="Find eight hidden ships. A simple Battleship game you can play solo or with a friend on one device.">
+  <title>Battleship</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./game.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <svg class="brand-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 24h32l-6 9H11zM12 24V14h16v10M18 14V7h6v7"/><path class="wave" d="M4 37q4-4 8 0t8 0t8 0t8 0"/></svg>
+      <div><h1>Battleship</h1><p>Find the fleet. Make every shot count.</p></div>
+    </div>
+    <button id="new-game" class="button secondary" disabled>New game</button>
+  </header>
+
+  <main>
+    <div class="game-toolbar">
+      <div class="modes" role="group" aria-label="Game mode">
+        <button id="solo" aria-pressed="true" disabled>Solo hunt</button>
+        <button id="versus" aria-pressed="false" disabled>Two players</button>
+      </div>
+      <p id="mode-description">Sink all 8 ships in as few shots as you can.</p>
+    </div>
+
+    <div class="game-layout">
+      <section class="ocean-panel" aria-labelledby="board-title">
+        <div class="board-heading"><h2 id="board-title">Your target grid</h2><span id="turn-label">Solo hunt</span></div>
+        <p id="mobile-result" class="mobile-result" role="status" aria-live="polite">Loading the fleet...</p>
+        <div class="board-wrap"><div id="board" class="board" role="group" aria-label="Target grid. Choose a square to fire."></div></div>
+        <div class="legend" aria-label="Board legend"><span><i class="unknown-dot"></i>Untried</span><span><i class="miss-dot"></i>Miss</span><span><i class="hit-dot"></i>Hit</span></div>
+      </section>
+
+      <aside class="sidebar" aria-label="Game progress and instructions">
+        <section class="report" aria-labelledby="report-title">
+          <h2 id="report-title">Shot report</h2>
+          <div id="report" class="report-message" role="status" aria-live="polite" aria-atomic="true"><strong id="result-title">Loading the fleet...</strong><p id="result-detail">Getting your board ready.</p></div>
+          <div class="stats"><div><strong id="shots">0</strong><span>Shots</span></div><div><strong id="hits">0<span>/24</span></strong><span>Hits</span></div><div><strong id="sunk">0<span>/8</span></strong><span>Sunk</span></div></div>
+        </section>
+
+        <section class="fleet" aria-labelledby="fleet-title">
+          <div class="fleet-heading"><h2 id="fleet-title">Hidden fleet</h2><span id="remaining">8 remaining</span></div>
+          <div id="fleet-markers" class="fleet-markers" aria-hidden="true"></div>
+          <p>8 ships, 24 squares. Ships run across or down. They can touch, but never overlap.</p>
+        </section>
+
+        <section class="instructions" aria-labelledby="how-title"><h2 id="how-title">How to play</h2><ol><li>Tap any untried square to fire.</li><li>Hit a ship? Try the squares beside it.</li><li>Hit every square of all 8 ships to win.</li></ol></section>
+        <button id="play-again" class="button primary" hidden>Play again</button>
+        <button id="retry" class="button primary" hidden>Reload game</button>
+      </aside>
+    </div>
+    <footer><p>No typing needed. Tap a square, or use Tab and Enter.</p><p>Two players share this device. Refreshing starts over.</p></footer>
+  </main>
+
+  <dialog id="handoff" aria-labelledby="handoff-title" aria-describedby="handoff-result"><div class="dialog-icon" aria-hidden="true">↔</div><h2 id="handoff-title">Player 2, you're up</h2><p id="handoff-result"></p><p>Pass the device, then continue to your target grid.</p><button id="continue-turn" class="button primary">Continue</button></dialog>
+  <dialog id="restart-dialog" aria-labelledby="restart-title"><h2 id="restart-title">Start a new game?</h2><p>Your current round will end and the ships will be randomized.</p><div class="dialog-actions"><button id="cancel-restart" class="button secondary" autofocus>Keep playing</button><button id="confirm-restart" class="button primary">Start new game</button></div></dialog>
+  <noscript>This game needs JavaScript and WebAssembly enabled.</noscript>
+  <script type="module" src="./game.mjs"></script>
+</body>
+</html>

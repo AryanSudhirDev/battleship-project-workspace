@@ -1,6 +1,16 @@
-# Terminal Battleship
+# Battleship
 
-A C++17 terminal game with a custom singly linked list. No external libraries.
+A C++17 Battleship game with a custom singly linked list, a terminal version,
+and a clickable browser interface. The C++ game has no external libraries.
+
+[Play on Netlify](https://battleship-aryan-play.netlify.app).
+
+Tap an untried square to fire. Blue-gray dots mark misses and red crosses mark
+hits. Sink all eight ships to win. The buttons let you start a new game or
+switch between solo and two people sharing one device. A confirmation prevents
+accidentally replacing a round, and a pass-the-device screen separates turns.
+Games are held in the current tab's memory. Refreshing starts over. Separate
+devices do not connect to one another.
 
 ## Build and play
 
@@ -64,9 +74,53 @@ from getting stuck if it cannot finish placing a ship.
 
 Run `make test` for the automated checks. Run `make clean` to remove executables.
 
-## Browser terminal
+## Graphical website and Netlify
 
-[Play online](https://battleship-terminal-aryan.bharathwajmahin.chatgpt.site).
+The interface runs the existing C++ `Board` class through WebAssembly. JavaScript
+draws the board and handles buttons; ship placement and shot decisions stay in
+C++. `web/gui.cpp` connects the two. It sends previous shots and counters to the
+page without revealing hidden ship positions. `Board::shotAt()` reads the shot
+array without changing it.
+
+- `web/game.html`, `web/game.css`, `web/game.mjs`: responsive clickable interface.
+- `web/gui.cpp`: start, fire, read game state, and release board memory.
+- `web/gui-test.mjs`: complete games, turns, resets, and 100 random fleets in WebAssembly.
+- `web/ui-test.mjs`: real click handlers, feedback, dialogs, and full games using a DOM test environment.
+- `netlify.toml`: public folder, build command, and response headers.
+
+Build the graphical site using an installed Emscripten SDK with `make gui`, or
+let this script install the pinned SDK in a local cache and build it:
+
+```sh
+bash scripts/build-netlify.sh
+```
+
+The output is `web/dist`. To run the interface checks after building:
+
+```sh
+npm ci
+npm test
+```
+
+These are engine and DOM checks. They do not verify visual rendering or a
+physical phone. The UI test dependency requires Node.js 22.22.2+, 24.15+, or 26+.
+The Netlify configuration selects Node.js 24.
+
+The Netlify project is `battleship-aryan-play` in the `aryansudhirdev` team.
+After signing into the Netlify CLI, publish a tested local build with:
+
+```sh
+npx netlify-cli deploy --site battleship-aryan-play --dir web/dist --no-build --prod
+```
+
+The site is deployed through the CLI. Git pushes alone do not deploy it.
+Netlify can also build from source using the command in `netlify.toml` if Git
+deployment is connected later. Build artifacts and Netlify authentication files
+are excluded from Git.
+
+## Original browser terminal
+
+[Original terminal website](https://battleship-terminal-aryan.bharathwajmahin.chatgpt.site).
 
 The browser version runs this same C++ game compiled to WebAssembly. Its text,
 grid, and turn rules match the native terminal. Games run on the visitor's device;
@@ -86,3 +140,5 @@ Publish `web/dist` as a static website, or serve it locally over HTTP. Open the
 page, type into the visible terminal input, and press Enter or click Send.
 Refresh to start over.
 The browser files are in `web/`; the C++ files remain the source of the game logic.
+`make web` builds the terminal page; `make gui` builds the graphical page instead.
+Run the appropriate target before deploying, since both write `web/dist/index.html`.
